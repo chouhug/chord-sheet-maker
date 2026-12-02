@@ -5,6 +5,7 @@ import { layoutSheet, drawPage, fontString, PAGE_W, PAGE_H } from './layout.js';
 import SheetPage from './Sheet.jsx';
 import InlineEditor from './Inline.jsx';
 import CellMenu from './Context.jsx';
+import { buildPdf } from './pdf.js';
 import { QuickChord, Key } from './Mobile.jsx';
 import { Btn, cx, SectionFields, ChordPanel, MultiPanel, JianpuPanel, RepeatPanel } from './Panels.jsx';
 
@@ -205,8 +206,27 @@ function App() {
     pages.forEach((p, i) => drawPage(ctx, p, theme, i * (PAGE_H + gap)));
     c.toBlob((b) => (b ? (setToast(''), save(fileName('png'), b)) : say('PNG 產生失敗')), 'image/png');
   };
+  // PDF：每頁樂譜一頁 A4，約 240dpi
+  const exportPDF = async () => {
+    say('正在產生 PDF…');
+    await loadFonts(layout.pages);
+    const { pages, theme } = layoutSheet(project);
+    const scale = 2.5, c = document.createElement('canvas');
+    c.width = Math.round(PAGE_W * scale); c.height = Math.round(PAGE_H * scale);
+    const ctx = c.getContext('2d');
+    const jpegs = [];
+    for (const pg of pages) {
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      drawPage(ctx, pg, theme, 0);
+      const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.92));
+      if (!blob) return say('PDF 產生失敗');
+      jpegs.push({ data: new Uint8Array(await blob.arrayBuffer()), w: c.width, h: c.height });
+    }
+    setToast('');
+    save(fileName('pdf'), await buildPdf(jpegs, project.meta.title));
+  };
   const print = async () => {
-    if (inArtifact) return say('線上預覽頁無法直接列印：請用下載的單檔 HTML 版開啟後列印，或匯出 PNG。');
+    if (inArtifact) return say('線上預覽頁無法直接列印：請改按「下載 PDF」再列印。');
     await loadFonts(layout.pages);
     window.print();
   };
@@ -256,6 +276,7 @@ function App() {
           <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" className="size-5" checked={S.showNumbers} onChange={(e) => setSetting({ showNumbers: e.target.checked })} />顯示小節編號</label>
           {group('匯出與儲存', (
             <div className="grid grid-cols-2 gap-1.5">
+              <Btn onClick={closeThen(exportPDF)}>下載 PDF（分頁）</Btn>
               <Btn onClick={closeThen(exportPNG)}>下載 PNG 圖片</Btn>
               <Btn onClick={closeThen(print)}>列印 A4</Btn>
               <Btn onClick={closeThen(exportJSON)}>匯出 JSON</Btn>
@@ -299,7 +320,7 @@ function App() {
           </div>
         )}
         {history_}
-        {!mobile && <><Btn onClick={exportPNG}>下載 PNG</Btn><Btn onClick={print}>列印 A4</Btn></>}
+        {!mobile && <><Btn onClick={exportPDF}>下載 PDF</Btn><Btn onClick={exportPNG}>下載 PNG</Btn><Btn onClick={print}>列印 A4</Btn></>}
         <button type="button" onClick={() => setMenu(true)} className="min-h-11 shrink-0 rounded-xl bg-amber-300 px-3 text-sm font-bold text-stone-900 lg:min-h-9">選單</button>
         <input ref={fileRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => { setMenu(false); importJSON(e); }} />
       </header>
