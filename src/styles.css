@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  .no-print { display: none !important; }
+  .app-root, .app-root main, .canvas-area { display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; background: #fff !important; }
+  .pages { width: 210mm !important; max-width: none !important; margin: 0 !important; }
+  .pages > * { margin: 0 !important; }
+  .sheet-page { width: 210mm !important; height: 296.8mm !important; box-shadow: none !important; break-inside: avoid; }
+  .sheet-page:not(:last-child) { break-after: page; }
+  .sheet-page svg { width: 100% !important; height: 100% !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

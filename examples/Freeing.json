@@ -1,0 +1,143 @@
+{
+  "version": 2,
+  "meta": {
+    "title": "Freeing",
+    "key": "A",
+    "timeSig": "4/4",
+    "bpm": 98,
+    "firstPage": 1
+  },
+  "settings": {
+    "perRow": 6,
+    "boxStyle": "lines",
+    "rowsPerPage": 4,
+    "accidental": "sharp",
+    "showNumbers": true,
+    "showJianpu": true
+  },
+  "bars": [
+    {
+      "chords": [
+        "drone",
+        "",
+        "",
+        ""
+      ],
+      "blank": true,
+      "rowCols": 4,
+      "rowSlots": 2,
+      "newRow": true,
+      "note": "(A)"
+    },
+    {
+      "chords": [
+        "drone",
+        "",
+        "",
+        ""
+      ],
+      "blank": true,
+      "note": "(A)"
+    },
+    {
+      "chords": [
+        "drone",
+        "",
+        "",
+        ""
+      ],
+      "blank": true,
+      "note": "(A)"
+    },
+    {
+      "chords": [
+        "drone",
+        "",
+        "",
+        ""
+      ],
+      "blank": true,
+      "note": "(A)"
+    },
+    {
+      "chords": [
+        "riff",
+        "",
+        "",
+        ""
+      ],
+      "note": "(A)",
+      "count": 8,
+      "mode": "loop",
+      "newRow": true,
+      "rowCols": 3
+    },
+    {
+      "chords": [
+        "riff",
+        "",
+        "",
+        ""
+      ],
+      "note": "(A)\n+ EEEEEE  <",
+      "count": 8,
+      "mode": "loop",
+      "newRow": false,
+      "rowCols": 0
+    },
+    {
+      "chords": [
+        "riff",
+        "",
+        "",
+        ""
+      ],
+      "note": "(A)\n[AG#BA] EEDC# → lead",
+      "count": 8,
+      "mode": "loop",
+      "newRow": false,
+      "rowCols": 0
+    },
+    {
+      "chords": [
+        "riff",
+        "",
+        "",
+        ""
+      ],
+      "note": "(A)\n+ oct",
+      "count": 8,
+      "mode": "loop",
+      "newRow": true,
+      "rowCols": 3,
+      "section": "distortion, melody in",
+      "sectionColor": "plain"
+    },
+    {
+      "chords": [
+        "riff",
+        "",
+        "",
+        ""
+      ],
+      "note": "(A)\n+ oct fif",
+      "count": 8,
+      "mode": "loop",
+      "newRow": false,
+      "rowCols": 0
+    },
+    {
+      "chords": [
+        "riff",
+        "",
+        "",
+        ""
+      ],
+      "note": "(A)\n+ oct fif third → drone",
+      "count": 8,
+      "mode": "loop",
+      "newRow": false,
+      "rowCols": 0
+    }
+  ]
+}
