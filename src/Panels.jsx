@@ -121,7 +121,7 @@ export function MultiPanel({ project, bar, patch }) {
           {[1, 2, 3, 4].map((n) => <Btn key={n} on={(bar.rowSlots || 1) === n} onClick={() => patch({ rowSlots: n })}>{n}</Btn>)}
         </div>
       </Field>
-      <Check label="空白格（留白手寫用，不計入小節數）" checked={!!bar.blank} onChange={(v) => patch({ blank: v })} />
+      <Check label="空白格（不計入小節編號，×n 照樣顯示）" checked={!!bar.blank} onChange={(v) => patch({ blank: v })} />
       <Field title="顯示模式" hint={bar.mode === 'loop' ? '有和弦就顯示和弦；和弦全空且超過 1 小節時顯示 %。超過 1 小節會在格子上方標示 ×n。' : '畫出粗橫線多小節休止符；原本輸入的和弦會保留，切回循環模式即可看到。'}>
         <div className="grid grid-cols-2 gap-1.5">
           <Btn on={bar.mode === 'loop'} onClick={() => patch({ mode: 'loop' })}>循環／持續 ×N</Btn>

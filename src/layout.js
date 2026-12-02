@@ -212,7 +212,7 @@ export function layoutSheet(project) {
 
       const L = x + (bar.repeatStart ? 20 : 7), R = x + w - (bar.repeatEnd ? 20 : 4), iw = R - L;
       const chords = bar.chords.filter((c) => c.trim());
-      const isMulti = bar.count > 1 && !bar.blank;
+      const isMulti = bar.count > 1; // 空白格也顯示 ×n，只是不計入小節編號
       const bottom = !!bar.note;
       const base = by + (bottom ? 45 : 54);
       // 固定行數（加高的格子）：字放大、上下左右置中
